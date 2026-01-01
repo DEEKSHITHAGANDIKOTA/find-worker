@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <h1>Find Worker</h1>
+    <ul>
+      <li><a href="register.html">Register</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Login Section -->
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">Welcome Back</h1>
+      <p class="hero-subtitle">Sign in to your account to continue finding the perfect workers for your needs.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card">
+        <div class="container">
+          <div class="box">
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--text-color);">Login to Your Account</h2>
+            <input id="email" placeholder="Enter Email" style="width: 100%; margin-bottom: 15px;">
+            <input id="password" type="password" placeholder="Password" style="width: 100%; margin-bottom: 20px;">
+            <button onclick="login()" class="btn" style="width: 100%;">Login</button>
+            <p style="text-align: center; margin-top: 20px;">New user? <a href="register.html" style="color: var(--primary-color);">Register here</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

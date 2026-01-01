@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Jobs</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <i class="fas fa-search-plus logo-icon"></i>
+            <span class="app-name">Find Worker</span>
+        </div>
+        <div class="nav-right">
+            <button class="nav-btn" onclick="goToHome()">Home</button>
+            <button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+<div class="container">
+  <h2>My Jobs</h2>
+
+  <div class="jobs-tabs">
+    <button class="tab-btn active" onclick="showTab('posted', this)">Posted Jobs</button>
+    <button class="tab-btn" onclick="showTab('applications', this)">My Applications</button>
+  </div>
+
+  <div id="posted" class="jobs-section">
+    <div class="empty-state">
+      <i class="fas fa-briefcase fa-4x"></i>
+      <h3>No Jobs Posted Yet</h3>
+      <p>You haven't posted any jobs yet. Start by posting your first job to find skilled workers.</p>
+      <button class="btn" onclick="postNewJob()">Post New Job</button>
+    </div>
+  </div>
+
+  <div id="applications" class="jobs-section hidden">
+    <div class="empty-state">
+      <i class="fas fa-paper-plane fa-4x"></i>
+      <h3>No Applications Yet</h3>
+      <p>You haven't applied for any jobs yet. Browse available jobs and submit your applications.</p>
+      <button class="btn" onclick="browseJobs()">Browse Jobs</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (!user) {
+  alert("Please login first");
+  window.location.href = "login.html";
+}
+
+function showTab(tabName, button) {
+  // Hide all sections
+  document.getElementById('posted').classList.add('hidden');
+  document.getElementById('applications').classList.add('hidden');
+
+  // Remove active class from all tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+  // Show selected section and activate tab
+  document.getElementById(tabName).classList.remove('hidden');
+  button.classList.add('active');
+}
+
+function postNewJob() {
+  const form = `
+    <div id="postJobForm">
+      <h3>Post New Job</h3>
+      <input type="text" id="jobTitle" placeholder="Job Title" required>
+      <textarea id="jobDescription" placeholder="Job Description" required></textarea>
+      <select id="jobCategory">
+        <option value="">Select Category</option>
+        <option value="Electrician">Electrician</option>
+        <option value="Plumber">Plumber</option>
+        <option value="Carpenter">Carpenter</option>
+        <option value="Painter">Painter</option>
+        <option value="Mechanic">Mechanic</option>
+        <option value="Cleaner">Cleaner</option>
+        <option value="Gardener">Gardener</option>
+        <option value="Security Guard">Security Guard</option>
+        <option value="Driver">Driver</option>
+      </select>
+      <select id="jobLocation">
+        <option value="">Select Location</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Warangal">Warangal</option>
+        <option value="Karimnagar">Karimnagar</option>
+        <option value="Khammam">Khammam</option>
+        <option value="Nizamabad">Nizamabad</option>
+        <option value="Mahabubnagar">Mahabubnagar</option>
+        <option value="Adilabad">Adilabad</option>
+        <option value="Nalgonda">Nalgonda</option>
+        <option value="Medak">Medak</option>
+        <option value="Rangareddy">Rangareddy</option>
+      </select>
+      <input type="number" id="jobBudget" placeholder="Budget" required>
+      <button class="btn" onclick="postJob()">Post Job</button>
+      <button class="btn secondary" onclick="closePostJobForm()">Cancel</button>
+    </div>
+  `;
+  document.body.insertAdjacentHTML('beforeend', form);
+}
+
+function closePostJobForm() {
+  document.getElementById("postJobForm").remove();
+}
+
+function browseJobs() {
+  window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>

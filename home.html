@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-search-plus logo-icon"></i>
+                <span class="brand-name">Find Worker</span>
+            </div>
+            <div class="nav-links">
+                <a href="welcome.html" class="nav-link">Dashboard</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+<div class="header">Welcome to Find Worker</div>
+
+<div class="search-box">
+  <select id="searchCategory">
+    <option value="">All Categories</option>
+    <option value="Electrician">Electrician</option>
+    <option value="Plumber">Plumber</option>
+    <option value="Carpenter">Carpenter</option>
+    <option value="Painter">Painter</option>
+    <option value="Mechanic">Mechanic</option>
+    <option value="Cleaner">Cleaner</option>
+    <option value="Gardener">Gardener</option>
+    <option value="Security Guard">Security Guard</option>
+    <option value="Driver">Driver</option>
+  </select>
+  <select id="searchLocation">
+    <option value="">All Locations</option>
+    <option value="Hyderabad">Hyderabad</option>
+    <option value="Warangal">Warangal</option>
+    <option value="Karimnagar">Karimnagar</option>
+    <option value="Khammam">Khammam</option>
+    <option value="Nizamabad">Nizamabad</option>
+    <option value="Mahabubnagar">Mahabubnagar</option>
+    <option value="Adilabad">Adilabad</option>
+    <option value="Nalgonda">Nalgonda</option>
+    <option value="Medak">Medak</option>
+    <option value="Rangareddy">Rangareddy</option>
+  </select>
+  <button onclick="searchByFilters()"><i class="fas fa-search"></i> Search</button>
+</div>
+
+<div class="box">
+  <h3 id="workersTitle">All Registered Workers</h3>
+  <div id="workers"></div>
+</div>
+<hr>
+<script src="script.js"></script>
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (!user) {
+  alert("Please login first");
+  window.location.href = "login.html";
+}
+
+displayAllWorkers();
+</script>
+
+</body>
+</html>

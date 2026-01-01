@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <h1>Find Worker</h1>
+    <ul>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Register Section -->
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">Join Find Worker</h1>
+      <p class="hero-subtitle">Create your account and start connecting with skilled workers or offer your services to customers.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card">
+        <div class="container">
+          <div class="box">
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--text-color);">Create Your Account</h2>
+            <input id="name" placeholder="Full Name" required style="width: 100%; margin-bottom: 15px;">
+            <input id="email" placeholder="Email" required style="width: 100%; margin-bottom: 15px;">
+            <input id="password" type="password" placeholder="Password" required style="width: 100%; margin-bottom: 15px;">
+            <input id="phone" placeholder="Phone Number" required style="width: 100%; margin-bottom: 15px;">
+            <input id="location" placeholder="Location" required style="width: 100%; margin-bottom: 15px;">
+
+            <select id="category" style="width: 100%; margin-bottom: 15px;">
+              <option value="Electrician">Electrician</option>
+              <option value="Plumber">Plumber</option>
+              <option value="Carpenter">Carpenter</option>
+              <option value="Painter">Painter</option>
+              <option value="Mechanic">Mechanic</option>
+              <option value="Cleaner">Cleaner</option>
+              <option value="Gardener">Gardener</option>
+              <option value="Security Guard">Security Guard</option>
+              <option value="Driver">Driver</option>
+              <option value="Customer">Customer</option>
+            </select>
+
+            <select id="role" style="width: 100%; margin-bottom: 20px;">
+              <option value="Worker">Worker</option>
+              <option value="Customer">Customer</option>
+            </select>
+
+            <button onclick="register()" class="btn" style="width: 100%;">Register</button>
+            <p style="text-align: center; margin-top: 20px;">Already have an account? <a href="login.html" style="color: var(--primary-color);">Login here</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

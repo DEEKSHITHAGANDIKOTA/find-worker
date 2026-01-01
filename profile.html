@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <i class="fas fa-search-plus logo-icon"></i>
+            <span class="app-name">Find Worker</span>
+        </div>
+        <div class="nav-right">
+            <button class="nav-btn" onclick="goToHome()">Home</button>
+            <button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+<!-- Profile Section -->
+<div class="dashboard-container">
+  <section class="welcome-section">
+    <div class="welcome-content">
+      <h1 class="welcome-title">My Profile</h1>
+      <p class="welcome-subtitle">Manage your account information and preferences</p>
+    </div>
+  </section>
+
+  <section class="quick-actions">
+    <div class="container">
+      <div class="actions-grid">
+        <div class="action-card">
+          <div class="action-icon">
+            <i class="fas fa-user"></i>
+          </div>
+          <h3>Personal Information</h3>
+          <p>View and update your personal details</p>
+        </div>
+        <div class="action-card">
+          <div class="action-icon">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h3>Professional Details</h3>
+          <p>Manage your skills and services</p>
+        </div>
+        <div class="action-card">
+          <div class="action-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Account Security</h3>
+          <p>Update password and security settings</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="stat-content">
+            <h3 id="profileStatus">Verified</h3>
+            <p>Account Status</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-briefcase"></i>
+          </div>
+          <div class="stat-content">
+            <h3 id="profileRole">Worker</h3>
+            <p>Account Type</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="stat-content">
+            <h3 id="profileLocation">Hyderabad</h3>
+            <p>Location</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile Details Card -->
+  <section style="padding: 80px 0;">
+    <div class="container">
+      <div class="floating-card" style="max-width: 800px; margin: 0 auto;">
+        <div class="profile-header" style="text-align: center; margin-bottom: 40px;">
+          <i class="fas fa-user-circle fa-4x" style="color: var(--primary-color); margin-bottom: 20px;"></i>
+          <h3 id="profileName" style="color: var(--text-color); font-size: 2rem;"></h3>
+        </div>
+
+        <div class="profile-details">
+          <div class="detail-row">
+            <i class="fas fa-envelope"></i>
+            <span id="profileEmail"></span>
+          </div>
+          <div class="detail-row">
+            <i class="fas fa-phone"></i>
+            <span id="profilePhone"></span>
+          </div>
+          <div class="detail-row">
+            <i class="fas fa-tools"></i>
+            <span id="profileCategory"></span>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+          <button class="btn" onclick="editProfile()">Edit Profile</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (!user) {
+  alert("Please login first");
+  window.location.href = "login.html";
+} else {
+  document.getElementById("profileName").textContent = user.name;
+  document.getElementById("profileEmail").textContent = user.email;
+  document.getElementById("profilePhone").textContent = user.phone || "Not provided";
+  document.getElementById("profileLocation").textContent = user.location || "Not provided";
+  document.getElementById("profileCategory").textContent = user.category || "Not specified";
+  document.getElementById("profileRole").textContent = user.role;
+  document.getElementById("profileStatus").textContent = user.isVerified ? "Verified" : "Not Verified";
+}
+
+function editProfile() {
+  alert("Edit profile feature coming soon!");
+}
+</script>
+
+</body>
+</html>

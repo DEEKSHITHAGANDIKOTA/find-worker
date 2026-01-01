@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Choose Your Role</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <h1>
+      <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" style="margin-right: 10px;">
+        <circle cx="20" cy="20" r="18" fill="#667eea" stroke="#fff" stroke-width="2"/>
+        <path d="M15 15 L25 15 L20 25 Z" fill="#fff"/>
+        <circle cx="20" cy="12" r="3" fill="#fff"/>
+      </svg>
+      Find Worker
+    </h1>
+    <ul>
+      <li><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <h2>Welcome! What would you like to do?</h2>
+
+  <div class="role-options">
+    <div class="role-card" onclick="chooseRole('customer')">
+      <i class="fas fa-search fa-3x"></i>
+      <h3>Find a Worker</h3>
+      <p>Search and hire skilled workers for your needs</p>
+    </div>
+
+    <div class="role-card" onclick="chooseRole('worker')">
+      <i class="fas fa-tools fa-3x"></i>
+      <h3>Join as Worker</h3>
+      <p>Register your skills and start getting jobs</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

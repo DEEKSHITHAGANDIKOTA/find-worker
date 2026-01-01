@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Worker - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-search-plus logo-icon"></i>
+                <span class="brand-name">Find Worker</span>
+            </div>
+            <div class="nav-links">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Card -->
+    <div class="container">
+        <div class="card main-card">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 id="welcome-message">Welcome back, [User Full Name]!</h1>
+                    <p>We're glad to have you back. Explore your dashboard and manage your needs.</p>
+                </div>
+            </section>
+
+            <!-- Action Cards -->
+            <section class="action-cards">
+                <div class="card action-card">
+                    <i class="fas fa-search card-icon"></i>
+                    <h3>Find Workers</h3>
+                    <p>Search and connect with skilled workers for your projects.</p>
+                    <button class="card-btn" onclick="goToSearch()">Search Now</button>
+                </div>
+                <div class="card action-card">
+                    <i class="fas fa-user card-icon"></i>
+                    <h3>My Profile</h3>
+                    <p>View and update your personal information and preferences.</p>
+                    <button class="card-btn" onclick="goToProfile()">View Profile</button>
+                </div>
+                <div class="card action-card">
+                    <i class="fas fa-briefcase card-icon"></i>
+                    <h3>My Jobs</h3>
+                    <p>Manage your posted jobs and track applications.</p>
+                    <button class="card-btn" onclick="goToJobs()">View Jobs</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Load user name dynamically
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const userName = user ? user.name : 'User';
+            document.getElementById('welcome-message').textContent = `Welcome back, ${userName}!`;
+        });
+
+        function goToHome() {
+            window.location.href = 'home.html';
+        }
+
+        function logout() {
+            // Implement logout logic
+            localStorage.removeItem('userName');
+            window.location.href = 'index.html';
+        }
+
+        function goToSearch() {
+            window.location.href = 'home.html'; // Redirect to home page with all registered workers
+        }
+
+        function goToProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        function goToJobs() {
+            window.location.href = 'jobs.html'; // Assuming jobs.html handles user's jobs
+        }
+    </script>
+</body>
+</html>
